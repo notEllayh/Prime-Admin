@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prime Admin</title>
+    <link rel="stylesheet" href="src/output.css" />
+    <link rel="stylesheet" href="index.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-gray-100 h-screen">
+    <div class="flex flex-row h-full">
+      <!-- SideBar -->
+      <div class="sidebar absolute bg-[#4e72de] w-30 max-h-max p-4 space-y-6 top-0 left-0 transition-all duration-300 ease-in-out hidden md:block" id="sidebar">
+        <aside class="bg-[#4e72de] h-full">
+          <div class="flex items-center space-x-3 cursor-pointer mb-5">
+            <i class="fa-solid fa-wand-sparkles text-white w-fit text-[20px] animate-pulse" id="menuBtn"></i>
+            <h1 class="menuBtn-text text-white text-xl font-bold hidden">Prime Admin</h1>
+          </div>
+
+          <nav>
+            <!-- Dashboard -->
+            <div class="my-5">
+              <a
+                href="#"
+                class="flex items-center space-x-3 py-2 px-4 text-white font-medium hover:bg-[#3b5ac1] rounded-md"
+              >
+                <i class="fa-solid fa-gauge"></i>
+                <span>Dashboard</span>
+              </a>
+            </div>
+
+            <!-- Interface -->
+            <div class="mb-4 text-sm font-medium text-[#98aded]">INTERFACE</div>
+            <div class="mb-4">
+              <ul class="space-y-6">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center space-x-3 text-gray-300 py-2 px-4 hover:bg-[#3b5ac1] hover:text-white rounded-md"
+                  >
+                    <i class="fa-solid fa-cog text-[#98aded]"></i>
+                    <div class="flex justify-between w-full items-center">
+                      <span>Components</span>
+                      <i class="fa-solid fa-angle-right text-[#98aded]"></i>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center space-x-3 text-gray-300 py-2 px-4 hover:bg-[#3b5ac1] hover:text-white rounded-md"
+                  >
+                    <i class="fa-solid fa-wrench text-[#98aded]"></i>
+                    <div class="flex justify-between w-full items-center">
+                      <span>Utilities</span>
+                      <i class="fa-solid fa-angle-right text-[#98aded]"></i>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Addons -->
+            <div class="mb-4 font-medium text-sm text-[#98aded]">ADDONS</div>
+            <div>
+              <ul class="space-y-6">
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center space-x-3 text-gray-300 py-2 px-4 hover:bg-[#3b5ac1] hover:text-white rounded-md"
+                  >
+                    <i class="fa-solid fa-folder text-[#98aded]"></i>
+                    <div class="flex justify-between w-full items-center">
+                      <span>Pages</span>
+                      <i class="fa-solid fa-angle-right text-[#98aded]"></i>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center space-x-3 text-gray-300 py-2 px-4 hover:bg-[#3b5ac1] hover:text-white rounded-md"
+                  >
+                    <i class="fa-solid fa-chart-area text-[#98aded]"></i>
+                    <div class="flex justify-between w-full items-center">
+                      <span>Charts</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="flex items-center space-x-3 text-gray-300 py-2 px-4 hover:bg-[#3b5ac1] hover:text-white rounded-md"
+                  >
+                    <i class="fa-solid fa-table text-[#98aded]"></i>
+                    <div class="flex justify-between w-full items-center">
+                      <span>Tables</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="w-fit mx-auto mt-8">
+          <button
+            class="bg-[#6987e0] text-white px-3 py-2 rounded-full hover:bg-[#869cdd] cursor-pointer"
+          >
+            <i class="fa-solid fa-angle-left"></i>
+          </button>
+        </div>
+
+         <div class="promo-card bg-[#3c5ec2] rounded-md mt-10 p-4 hidden md:block">
+          <div class="text-center">
+            <img
+              src="images_icons/rocket.png"
+              alt=""
+              class="w-18 h-18 mx-auto mb-4"
+            />
+            <p class="mb-4 text-gray-300">
+              <span class="font-medium">SB Admin Pro</span> is packed with
+              premium features, components, and more!
+            </p>
+            <a href="">
+              <button
+                class="text-white bg-[#1cc88a] px-3 py-2 rounded-md hover:bg-[#17a673] cursor-pointer"
+              >
+                Upgrade to Pro!
+              </button>
+            </a>
+          </div>
+        </div>
+          </nav>
+        </aside>
+      </div>
+
+      <!-- Main Header Content -->
+      <div class="w-full">
+        <header class="flex w-full">
+          <div class="">
+            <div>
+              <button>
+                <i class="fa-solid fa-bars text-[#4e72de] text-[20px]" id="mobileBtn"></i>
+              </button>
+              <div>
+                <form action="">
+                  <input id="search-input" type="text" placeholder="Search for...">
+
+                  <button id="search-button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div>
+              <i class="fa-solid fa-bell text-gray-300 mx-4"></i>
+            </div>
+
+            <div>
+              <i class="fa-solid fa-envelope text-gray-300"></i>
+            </div>
+
+            <div>
+              <span class="text-gray-500 text-sm">Franklin</span>
+              <div>
+                <img src="images_icons/man.png" alt="" class="w-8 h-8 rounded-full ml-2 border-2 border-green-500 cursor-pointer">
+              </div>
+            </div>
+          </div>
+          <!-- <div class="md:hidden">
+            <i class="fa-solid fa-bars text-[#4e72de] text-[20px]" id="mobileBtn"></i>
+          </div>
+          <div class="hidden md:flex items-center w-full">
+            <div class="inline-flex items-center ml-4">
+              <input
+                type="text"
+                placeholder="Search for..."
+                class="border border-gray-300 rounded-l-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <button
+                class="bg-blue-500 text-white px-3 py-2 rounded-r-md hover:bg-blue-600"
+              >
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4 ml-auto">
+            <i class="fa-solid fa-bell text-gray-300 mx-4"></i>
+            <i class="fa-solid fa-envelope text-gray-300"></i>
+            <div class="flex items-center ml-8">
+              <span class="text-gray-500 text-sm">Franklin</span>
+              <img
+                src="images_icons/man.png"
+                alt="User Avatar"
+                class="w-8 h-8 rounded-full ml-2 border-2 border-green-500 cursor-pointer"
+              />
+            </div>
+          </div> -->
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+          <main class="container p-6 bg-gray-100">
+            <!-- Dashboard - Generate Btn -->
+            <div class="flex items-center justify-between">
+              <h1 class="text-3xl text-gray-600">Dashboard</h1>
+              <button
+                class="bg-[#4e72de] text-white px-3 py-1.5 rounded-md cursor-pointer hover:bg-[#476ee3] hidden sm:flex items-center space-x-2"
+              >
+                <i class="fa-solid fa-download fa-sm text-white-50"></i>
+                Generate Report
+              </button>
+            </div>
+
+            <!-- Content Cards -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6"
+            >
+              <!-- Card 1 -->
+              <div
+                class="bg-white border-5 border-solid border-l-blue-600 border-y-0 border-r-0 shadow w-full p-7 rounded-lg"
+              >
+                <p class="text-xs font-bold text-blue-600 mb-1">
+                  EARNINGS (MONTHLY)
+                </p>
+                <div class="flex items-center justify-between">
+                  <p class="mb-0 font-semibold text-gray-800">$40,000</p>
+                  <i class="fa-solid fa-calendar text-gray-300 text-2xl"></i>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div
+                class="bg-white border-5 border-solid border-l-[#29cc93] border-y-0 border-r-0 shadow w-full p-7 rounded-lg"
+              >
+                <p class="text-xs font-bold text-[#29cc93] mb-1">
+                  EARNINGS (ANNUAL)
+                </p>
+                <div class="flex items-center justify-between">
+                  <p class="mb-0 font-semibold text-gray-800">$215,000</p>
+                  <i class="fa-solid fa-dollar-sign text-gray-300 text-2xl"></i>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div
+                class="bg-white border-5 border-solid border-l-[#35b8cc] border-y-0 border-r-0 shadow w-full p-7 rounded-lg"
+              >
+                <p class="text-xs font-bold text-[#35b8cc] mb-1">TASKS</p>
+                <div class="flex items-center justify-between">
+                  50%
+                  <div
+                    class="w-50 bg-[#35b8cc] rounded-l-full rounded-r-0 h-2.5 dark:bg-gray-700"
+                  ></div>
+                  <div class="w-50 bg-gray-300 h-2.5 rounded-r-full"></div>
+                  <i class="fa-solid fa-list-check text-gray-300 text-2xl"></i>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div
+                class="bg-white border-5 border-solid border-l-[#f5c449] border-y-0 border-r-0 shadow w-full p-7 rounded-lg"
+              >
+                <p class="text-xs font-bold text-[#f5c449] mb-1">
+                  PENDING REQUESTS
+                </p>
+                <div class="flex items-center justify-between">
+                  <p class="mb-0 font-semibold text-gray-800">18</p>
+                  <i class="fa-solid fa-comments text-gray-300 text-2xl"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart & Data -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+              <!-- Chart -->
+              <div class="shadow rounded-md p-4 bg-white">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-[#4e73df] font-medium">Earnings Overview</h2>
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+                <div>
+                  <canvas id="earningChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Data -->
+              <div class="shadow rounded-md p-4 bg-white">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-[#4e73df] font-medium">Revenue Sources</h2>
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+
+                <div class="w-fit mx-auto">
+                  <div class="h-[40vh] w-full">
+                    <canvas id="pieChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Projects / Project Colors / Illustrations & Development Approach-->
+            <div class="grid grid-cols-1 lg:grid-cols-2 mt-5 gap-6">
+              <div class="bg-white rounded-md">
+                <p class="bg-[#ebebf3] px-3 py-3 font-medium text-[#4e73df]">
+                  Projects
+                </p>
+
+                <div class="p-4">
+                  <div class="flex items-center justify-between mt-5">
+                    <p class="text-sm font-medium text-gray-500">
+                      Server Migration
+                    </p>
+                    <p class="text-sm">20%</p>
+                  </div>
+                  <div
+                    class="w-full mt-2 bg-gray-200 rounded-sm h-3.5 dark:bg-gray-700"
+                  >
+                    <div class="w-20 bg-[#e74a3b] h-3.5 rounded-l-sm"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between mt-5">
+                    <p class="text-sm font-medium text-gray-500">
+                      Sales Tracking
+                    </p>
+                    <p class="text-sm">40%</p>
+                  </div>
+                  <div
+                    class="w-full mt-2 bg-gray-200 rounded-sm h-3.5 dark:bg-gray-700"
+                  >
+                    <div class="w-40 bg-[#f6c23e] h-3.5 rounded-l-sm"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between mt-5">
+                    <p class="text-sm font-medium text-gray-500">
+                      Customer Database
+                    </p>
+                    <p class="text-sm">60%</p>
+                  </div>
+                  <div
+                    class="w-full mt-2 bg-gray-200 rounded-sm h-3.5 dark:bg-gray-700"
+                  >
+                    <div class="w-60 bg-[#4e73df] h-3.5 rounded-l-sm"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between mt-5">
+                    <p class="text-sm font-medium text-gray-500">
+                      Payout Details
+                    </p>
+                    <p class="text-sm">80%</p>
+                  </div>
+                  <div
+                    class="w-full mt-2 bg-gray-200 rounded-sm h-3.5 dark:bg-gray-700"
+                  >
+                    <div class="w-70 md:w-80 bg-[#36b9cc] h-3.5 rounded-l-sm"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between mt-5">
+                    <p class="text-sm font-medium text-gray-500">
+                      Account Setup
+                    </p>
+                    <p class="text-sm">Complete!</p>
+                  </div>
+                  <div
+                    class="w-full mt-2 bg-gray-200 rounded-sm h-3.5 dark:bg-gray-700"
+                  >
+                    <div
+                      class="w-full bg-[#1cc88a] h-3.5 rounded-l-sm rounded-r-sm"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project Colors -->
+              <div class="mt-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 p-4">
+                  <div class="bg-[#4e73df] px-5 py-5 rounded-md">
+                    <p class="text-white">Primary</p>
+                    <p class="text-gray-400">#4e73df</p>
+                  </div>
+
+                  <div class="bg-[#36b9cc] px-5 py-5 rounded-md">
+                    <p class="text-white">Info</p>
+                    <p class="text-gray-400">#36b9cc</p>
+                  </div>
+
+                  <div class="bg-[#e74a3b] px-5 py-5 rounded-md">
+                    <p class="text-white">Danger</p>
+                    <p class="text-gray-400">#e74a3b</p>
+                  </div>
+
+                  <div class="bg-[#f8f9fc] px-5 py-5 rounded-md shadow-2xl">
+                    <p class="text-gray-400">Light</p>
+                    <p class="text-gray-400">#f8f9fc</p>
+                  </div>
+
+                  <div class="bg-[#1cc88a] px-5 py-5 rounded-md">
+                    <p class="text-white">Success</p>
+                    <p class="text-gray-400">#1cc88a</p>
+                  </div>
+
+                  <div class="bg-[#f6c23e] px-5 py-5 rounded-md">
+                    <p class="text-white">Warning</p>
+                    <p class="text-gray-400">#f6c23e</p>
+                  </div>
+
+                  <div class="bg-[#858796] px-5 py-5 rounded-md">
+                    <p class="text-white">Secondary</p>
+                    <p class="text-gray-400">#858796</p>
+                  </div>
+
+                  <div class="bg-[#5a5c69] px-5 py-5 rounded-md">
+                    <p class="text-white">Dark</p>
+                    <p class="text-gray-400">#5a5c69</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Illustrations -->
+              <div class="mt-5 shadow md:order-">
+                <div class="bg-white rounded-md">
+                  <p class="bg-[#ebebf3] px-3 py-3 font-medium text-[#4e73df]">
+                    Illustrations
+                  </p>
+
+                  <div class="p-4">
+                    <div class="">
+                      <img
+                        src="images_icons/undraw_posting_photo (1).svg"
+                        alt=""
+                        class="w-90 h-90 mx-auto"
+                      />
+                      <p>
+                        Add some quality, svg illustrations to your project
+                        courtesy of <a href="https://undraw.co/">unDraw</a>, a
+                        constantly updated collection of beautiful svg images
+                        that you can use completely free and without
+                        attribution!
+                      </p>
+                      <a href="">Browse Illustrations on unDraw</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Development Approach -->
+              <div class="mt-5 shadow">
+                <div class="bg-white rounded-md">
+                  <p class="bg-[#ebebf3] px-3 py-3 font-medium text-[#4e73df]">
+                    Development Approach
+                  </p>
+
+                  <div class="p-4">
+                    <div>
+                      <p>
+                        SB Admin 2 makes extensive use of Bootstrap 4 utility
+                        classes in order to reduce CSS bloat and poor page
+                        performance. Custom CSS classes are used to create
+                        custom components and custom utility classes.
+                      </p>
+                      <p class="mt-4">
+                        Before working with this theme, you should become
+                        familiar with the Bootstrap framework, especially the
+                        utility classes.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
